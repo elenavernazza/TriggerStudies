@@ -143,7 +143,7 @@ if __name__ == '__main__':
             ax2.grid(True, axis="both", alpha=0.75, linestyle="dashdot", linewidth=0.75)
 
     ax1.set_ylabel("Events")
-    ax1.legend(frameon=False, loc="upper left", title=f"Channel {channels_dict[channel]}", title_fontsize=18, fontsize=18, alignment="left")
+    ax1.legend(frameon=False, loc="upper left", title=f"Channel {channels_dict[channel]}", title_fontsize=17, fontsize=17, alignment="left")
     ax1.set_xlim(variables_dict[var][3], variables_dict[var][4])
     ax1.set_ylim(0,1.35*max_count)
 

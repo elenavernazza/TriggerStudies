@@ -143,10 +143,10 @@ if __name__ == '__main__':
             "df": df_etau,
             "label": r"$\tau_{e}\tau_{h}$",
             "reco_obj": {
-                "reco_dau1": {"name": "{trg}_ele", "label": r"Reco $e$",},
-                "reco_dau2": {"name": "{trg}_tau", "label": r"Reco $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"Reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"Reco $b-jet_2$",},
+                "reco_dau1": {"name": "{trg}_ele", "label": r"HLT reco $e$",},
+                "reco_dau2": {"name": "{trg}_tau", "label": r"HLT reco $\tau$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
             },
             "gen_obj": {
                 "dau1": {"name": "ele", "label": r"Gen $e$",},
@@ -181,10 +181,10 @@ if __name__ == '__main__':
             "df": df_mutau,
             "label": r"$\tau_{\mu}\tau_{h}$",
             "reco_obj": {
-                "reco_dau1": {"name": "{trg}_muon", "label": r"Reco $\mu$",},
-                "reco_dau2": {"name": "{trg}_tau", "label": r"Reco $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"Reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"Reco $b-jet_2$",},
+                "reco_dau1": {"name": "{trg}_muon", "label": r"HLT reco $\mu$",},
+                "reco_dau2": {"name": "{trg}_tau", "label": r"HLT reco $\tau$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
             },
             "gen_obj": {
                 "dau1": {"name": "muon", "label": r"Gen $\mu$",},
@@ -219,10 +219,10 @@ if __name__ == '__main__':
             "df": df_tautau,
             "label": r"$\tau_{h}\tau_{h}$",
             "reco_obj": {
-                "reco_dau1": {"name": "{trg}_tau1", "label": r"Reco leading $\tau$",},
-                "reco_dau2": {"name": "{trg}_tau2", "label": r"Reco sub-leading $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"Reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"Reco $b-jet_2$",},
+                "reco_dau1": {"name": "{trg}_tau1", "label": r"HLT reco leading $\tau$",},
+                "reco_dau2": {"name": "{trg}_tau2", "label": r"HLT reco sub-leading $\tau$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
             },
             "gen_obj": {
                 "dau1": {"name": "vistau1", "label": r"Gen Vis $\tau_{h,1}$",},
@@ -262,21 +262,21 @@ if __name__ == '__main__':
     selection_dict = {
         'All': {'label': "All events",      'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 1,    },
         'PassNGT': {'label': "NGT acceptance",  'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 20,    },
-        'Reco_dau1': {'label': "Reco {dau1}",  'color': "#ffa90e", 'hist': "fill", 'alpha': 0.5,   'zorder': 3,    },
-        'Reco_dau2': {'label': "Reco {dau2}",  'color': "#99670a", 'hist': "fill", 'alpha': 0.5,   'zorder': 4,    },
-        'Reco_daus': {'label': r"Reco $\tau$'s",  'color': "#e76300", 'hist': "fill", 'alpha': 0.5,   'zorder': 5,    },
-        'Reco_b1': {'label': r"Reco leading $b$",  'color': "#33B819", 'hist': "fill", 'alpha': 0.5,   'zorder': 6,    },
-        'Reco_b2': {'label': r"Reco sub-leading $b$",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 7,    },
-        'Reco_b': {'label': "Reco b-jets",  'color': "#159E3E", 'hist': "fill", 'alpha': 0.5,   'zorder': 8,    },
-        'Reco_all': {'label': "Reco all",  'color': "#3f90da", 'hist': "fill", 'alpha': 0.5,   'zorder': 9,    },
-        'Reco_dau1_id': {'label': "Reco + {tau_reco} ID {dau1}",  'color': "#7b1500", 'hist': "fill", 'alpha': 0.5,   'zorder': 10,    },
-        'Reco_dau2_id': {'label': "Reco + {tau_reco} ID {dau2}",  'color': "#4e0d00", 'hist': "fill", 'alpha': 0.5,   'zorder': 11,    },
-        'Reco_daus_id': {'label': r"Reco + {tau_reco} ID $\tau$'s",  'color': "#bd1f01", 'hist': "fill", 'alpha': 0.5,   'zorder': 12,    },
-        'Reco_b1_id': {'label': r"Reco + DeepJet ID leading $b$",  'color': "#FF8437", 'hist': "fill", 'alpha': 0.5,   'zorder': 13,    },
-        'Reco_b2_id': {'label': r"Reco + DeepJet ID sub-leading $b$",  'color': "#FFCA37", 'hist': "fill", 'alpha': 0.5,   'zorder': 14,    },
-        'Reco_b_id': {'label': "Reco + DeepJet ID b-jets",  'color': "#00A783", 'hist': "fill", 'alpha': 0.5,   'zorder': 15,    },
-        'Reco_all_dau_id': {'label': r"Reco all + {tau_reco} ID $\tau$'s",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 16,    },
-        'Reco_all_id': {'label': r"Reco all + DeepJet ID b-jets + {tau_reco} ID $\tau$'s",  'color': "#2237F3", 'hist': "fill", 'alpha': 0.5,   'zorder': 17,    },
+        'Reco_dau1': {'label': "HLT reco {dau1}",  'color': "#ffa90e", 'hist': "fill", 'alpha': 0.5,   'zorder': 3,    },
+        'Reco_dau2': {'label': "HLT reco {dau2}",  'color': "#99670a", 'hist': "fill", 'alpha': 0.5,   'zorder': 4,    },
+        'Reco_daus': {'label': r"HLT reco $\tau$'s",  'color': "#e76300", 'hist': "fill", 'alpha': 0.5,   'zorder': 5,    },
+        'Reco_b1': {'label': r"HLT reco leading $b$",  'color': "#33B819", 'hist': "fill", 'alpha': 0.5,   'zorder': 6,    },
+        'Reco_b2': {'label': r"HLT reco sub-leading $b$",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 7,    },
+        'Reco_b': {'label': "HLT reco b-jets",  'color': "#159E3E", 'hist': "fill", 'alpha': 0.5,   'zorder': 8,    },
+        'Reco_all': {'label': "HLT reco all",  'color': "#3f90da", 'hist': "fill", 'alpha': 0.5,   'zorder': 9,    },
+        'Reco_dau1_id': {'label': "HLT reco + {tau_reco} ID {dau1}",  'color': "#7b1500", 'hist': "fill", 'alpha': 0.5,   'zorder': 10,    },
+        'Reco_dau2_id': {'label': "HLT reco + {tau_reco} ID {dau2}",  'color': "#4e0d00", 'hist': "fill", 'alpha': 0.5,   'zorder': 11,    },
+        'Reco_daus_id': {'label': r"HLT reco + {tau_reco} ID $\tau$'s",  'color': "#bd1f01", 'hist': "fill", 'alpha': 0.5,   'zorder': 12,    },
+        'Reco_b1_id': {'label': r"HLT reco + DeepJet ID leading $b$",  'color': "#FF8437", 'hist': "fill", 'alpha': 0.5,   'zorder': 13,    },
+        'Reco_b2_id': {'label': r"HLT reco + DeepJet ID sub-leading $b$",  'color': "#FFCA37", 'hist': "fill", 'alpha': 0.5,   'zorder': 14,    },
+        'Reco_b_id': {'label': "HLT reco + DeepJet ID b-jets",  'color': "#00A783", 'hist': "fill", 'alpha': 0.5,   'zorder': 15,    },
+        'Reco_all_dau_id': {'label': r"HLT reco all + {tau_reco} ID $\tau$'s",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 16,    },
+        'Reco_all_id': {'label': r"HLT reco all + DeepJet ID b-jets + {tau_reco} ID $\tau$'s",  'color': "#2237F3", 'hist': "fill", 'alpha': 0.5,   'zorder': 17,    },
     }   
 
     if not args.skip_histos:
@@ -384,8 +384,8 @@ if __name__ == '__main__':
 
                         for i_sel, sel_name in enumerate(selection_list):
 
-                            dau1 = channels_dict[channel]['reco_obj']['reco_dau1']['label'].split('Reco ')[1]
-                            dau2 = channels_dict[channel]['reco_obj']['reco_dau2']['label'].split('Reco ')[1]
+                            dau1 = channels_dict[channel]['reco_obj']['reco_dau1']['label'].split('reco ')[1]
+                            dau2 = channels_dict[channel]['reco_obj']['reco_dau2']['label'].split('reco ')[1]
                             sel_label = selection_dict[sel_name]['label'].format(dau1=dau1, dau2=dau2, tau_reco=tau_reco)
                             sel_color = channels_dict[channel]["sel_lists"][sel_list][1][i_sel]
                             hist = histos_file.Get(f"Ch_{channel}/{sel_name}/{obj}_{var}")
@@ -423,7 +423,7 @@ if __name__ == '__main__':
                                     ax2.errorbar(centers[mask], ratio[mask], yerr=ratio_err[mask], fmt="o--", markersize=3, capsize=2, elinewidth=1, color=sel_color)
 
                         ax1.set_ylabel("Events")
-                        ax1.legend(frameon=False, loc="upper left", title=f"Channel {ch_title}", title_fontsize=18, fontsize=18, alignment="left")
+                        ax1.legend(frameon=False, loc="upper left", title=f"Channel {ch_title}", title_fontsize=17, fontsize=17, alignment="left")
                         ax1.set_xlim(min_val, max_val)
                         ax1.set_ylim(0,1.45*max_count)
                         ax1.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
