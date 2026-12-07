@@ -63,13 +63,15 @@ python3 ReconstructionEfficiency.py \
 python3 ReconstructionEfficiency.py \
  --tau-reco DeepTau --in-dir <path_to>/NGTMenu_DeepTau_PixelTracking/OutNano/ \
  --histo-dir Dataframes_PixelTracking \
- --plots-dir Plots_RecoEff_PixelTracking
+ --plots-dir Plots_RecoEff_PixelTracking  # --skip-histos --ratio-plot
 python3 ReconstructionEfficiency.py \
  --tau-reco ParT --in-dir <path_to>/NGTMenu_ParT_FullTracking/OutNano/ \
  --histo-dir Dataframes_FullTracking \
- --plots-dir Plots_RecoEff_FullTracking
+ --plots-dir Plots_RecoEff_FullTracking  # --skip-histos --ratio-plot
 python3 ReconstructionEfficiency.py \
  --tau-reco ParT --in-dir <path_to>/NGTMenu_ParT_PixelTracking/OutNano/ \
  --histo-dir Dataframes_PixelTracking \
- --plots-dir Plots_RecoEff_PixelTracking
+ --plots-dir Plots_RecoEff_PixelTracking  # --skip-histos --ratio-plot
 ```
+
+### 5. Plot the ROC curves

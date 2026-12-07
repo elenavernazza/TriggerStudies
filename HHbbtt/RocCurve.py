@@ -145,7 +145,7 @@ if __name__ == '__main__':
     ax1.errorbar(centers, contents_sig, yerr=errors, fmt="o", markersize=3, capsize=2, color=sel_color, label=rf"{sig_obj_label} ($HH \rightarrow bb\tau\tau$)")
 
     ax1.set_xlabel(f"{mode_label} score")
-    ax1.set_ylabel("Normalized Events")
+    ax1.set_ylabel("Normalized Candidates")
     ax1.legend(frameon=False, loc="upper left", fontsize=20, alignment="left") #, title=f"{tau_reco}", title_fontsize=20)
     ax1.set_xlim(min_val, max_val)
     ax1.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)

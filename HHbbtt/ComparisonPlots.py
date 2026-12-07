@@ -52,16 +52,16 @@ if __name__ == '__main__':
     }
 
     obj_labels = {
-        "HH": "Gen HH",
-        "Hbb": r"Gen $H_{bb}$",
-        "Htt": r"Gen $H_{\tau\tau}$",
-        "bjet1": r"Gen $b-jet_1$",
-        "bjet2": r"Gen $b-jet_2$",
-        "ele": r"Gen $e$", 
-        "vistau": r"Gen $\tau_{h}$",
-        "muon": r"Gen $\mu$",
-        "vistau1": r"Gen $\tau_{h,1}$",
-        "vistau2": r"Gen $\tau_{h,2}$",
+        "HH": "Generated HH",
+        "Hbb": r"Generated $H_{bb}$",
+        "Htt": r"Generated $H_{\tau\tau}$",
+        "bjet1": r"Generated leading $b-jet$",
+        "bjet2": r"Generated sub-leading $b-jet$",
+        "ele": r"Generated $e$", 
+        "vistau": r"Generated $\tau_{h}$",
+        "muon": r"Generated $\mu$",
+        "vistau1": r"Generated leading $\tau_{h}$",
+        "vistau2": r"Generated sub-leading $\tau_{h}$",
     }
 
     channels_dict = {
@@ -116,7 +116,7 @@ if __name__ == '__main__':
         centers, contents, errors = hist_to_numpy(hist)
         frac = hist.GetEntries() / den * 100
         frac_err = np.sqrt(hist.GetEntries()) / den * 100
-        frac_label = rf"= $({frac:.1f}\pm{frac_err:.1f})\%$"
+        frac_label = rf": $({frac:.1f}\pm{frac_err:.1f})\%$"
         ratio = np.full_like(contents, np.nan, dtype=float)
         ratio_err = np.full_like(contents, np.nan, dtype=float)
         mask = ref_contents > 5
@@ -129,10 +129,12 @@ if __name__ == '__main__':
             ax1.errorbar(centers, contents, yerr=errors, fmt="o", markersize=3, capsize=2, color=color, zorder=zorder, label=f"{label} {frac_label}")
             ax2.errorbar(centers[mask], ratio[mask], yerr=ratio_err[mask], fmt="o--", markersize=3, capsize=2, elinewidth=1, color=color)
             ax2.set_yticks([0.0, 0.5, 1.0])
-            ax2.set_ylabel("Ratio")
+            ax2.set_ylabel("Efficiency")
             ax2.set_ylim(-0.1, 1.1)
             ax2.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
             ax1.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
+            ax1.tick_params(axis='both', labelsize=18)
+            ax2.tick_params(axis='both', labelsize=18)
 
         else:
             # hep.histplot(contents, edges, ax=ax1, color=color, histtype='fill', alpha=0.5, zorder=zorder)
@@ -141,6 +143,8 @@ if __name__ == '__main__':
             ax2.errorbar(centers[mask], ratio[mask], yerr=ratio_err[mask], fmt="o--", markersize=3, capsize=2, elinewidth=1, color=color)
             ax1.grid(True, axis="x", alpha=0.75, linestyle="dashdot", linewidth=0.75)
             ax2.grid(True, axis="both", alpha=0.75, linestyle="dashdot", linewidth=0.75)
+
+    fig.align_ylabels()
 
     ax1.set_ylabel("Events")
     ax1.legend(frameon=False, loc="upper left", title=f"Channel {channels_dict[channel]}", title_fontsize=17, fontsize=17, alignment="left")

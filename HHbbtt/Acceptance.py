@@ -98,17 +98,17 @@ if __name__ == '__main__':
     }
 
     common_obj_labels = {
-        "HH": "Gen HH",
-        "Hbb": r"Gen $H_{bb}$",
-        "Htt": r"Gen $H_{\tau\tau}$",
-        "bjet1": r"Gen $b-jet_1$",
-        "bjet2": r"Gen $b-jet_2$",
+        "HH": "Generated HH",
+        "Hbb": r"Generated $H_{bb}$",
+        "Htt": r"Generated $H_{\tau\tau}$",
+        "bjet1": r"Generated $b-jet_1$",
+        "bjet2": r"Generated $b-jet_2$",
     }
 
     channel_obj_labels = {
-        "etau": {"ele": r"Gen $e$", "vistau": r"Gen $\tau_{h}$"},
-        "mutau": {"muon": r"Gen $\mu$", "vistau": r"Gen $\tau_{h}$"},
-        "tautau": {"vistau1": r"Gen $\tau_{h,1}$","vistau2": r"Gen $\tau_{h,2}$"},
+        "etau": {"ele": r"Generated $e$", "vistau": r"Generated $\tau_{h}$"},
+        "mutau": {"muon": r"Generated $\mu$", "vistau": r"Generated $\tau_{h}$"},
+        "tautau": {"vistau1": r"Generated $\tau_{h,1}$","vistau2": r"Generated $\tau_{h,2}$"},
     }
 
     obj_with_mass = ["HH"]
@@ -116,16 +116,16 @@ if __name__ == '__main__':
     selection_dict = {
         'All': {
             'def': "true",
-            'label': "All events",      'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 1,    },
+            'label': "All generated events",      'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 1,    },
         'PassL1': {
             'def': "pass_L1",
-            'label': "Channel-specific L1 seeds",   'color': "#80CAFA", 'hist': "fill", 'alpha': 0.5,   'zorder': 3,    },
+            'label': "Channel-specific L1 seeds",   'color': "#5790fc", 'hist': "fill", 'alpha': 0.3,   'zorder': 3,    },
         'PassHLT': {
             'def': "pass_HLT",
-            'label': "Channel-specific HLT paths",  'color': "#009900", 'hist': "fill", 'alpha': 0.5,   'zorder': 4,    },
+            'label': "Channel-specific HLT paths",  'color': "#009900", 'hist': "fill", 'alpha': 0.3,   'zorder': 4,    },
         'PassNGT': {
             'def': "pass_NGT",
-            'label': "NGT scouting (full L1 OR)",  'color': "#9437FF", 'hist': "fill", 'alpha': 0.5,   'zorder': 2,    },
+            'label': "NGT scouting stream (any L1 seed)",  'color': "#7a21dd", 'hist': "fill", 'alpha': 0.3,   'zorder': 2,    },
     }
 
     if not args.skip_histos:
@@ -214,7 +214,7 @@ if __name__ == '__main__':
                     else:
                         frac = hist.GetEntries() / den * 100
                         frac_err = np.sqrt(hist.GetEntries()) / den * 100
-                        frac_label = rf"= $({frac:.1f}\pm{frac_err:.1f})\%$"
+                        frac_label = rf": $({frac:.1f}\pm{frac_err:.1f})\%$"
 
                     if selection_dict[sel_name]['hist'] == 'fill':
                         hep.histplot(contents, edges, ax=ax1, color=selection_dict[sel_name]['color'], histtype=selection_dict[sel_name]['hist'], alpha=selection_dict[sel_name]['alpha'], zorder=selection_dict[sel_name]['zorder'])
@@ -237,14 +237,17 @@ if __name__ == '__main__':
                 ax1.set_xlim(min_val, max_val)
                 ax1.set_ylim(0,1.45*max_count)
                 ax1.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
+                ax1.tick_params(axis='both', labelsize=18)
 
                 if args.ratio_plot:
-                    ax2.set_yticks([0.0, 0.5, 1.0])
-                    ax2.set_ylabel("Ratio")
+                    ax2.set_yticks([0.00, 0.50, 1.00])
+                    ax2.set_ylabel("Acceptance")
                     ax2.set_ylim(-0.1, 1.1)
                     ax2.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
+                    ax2.tick_params(axis='both', labelsize=18)
 
                 # fig.tight_layout()
+                fig.align_ylabels()
 
                 out_path = f"{plots_dir_ch}/{obj}_{var}"
                 print(f"[INFO] Saving plot: {out_path}")

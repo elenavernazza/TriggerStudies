@@ -125,7 +125,7 @@ if __name__ == '__main__':
     bjet_wp = args.btag_id_thr
 
     common_gen_obj_dict = {
-        "HH": {"name": "HH", "label": r"Gen HH",},
+        "HH": {"name": "HH", "label": r"Generated HH",},
     }
 
     variables_dict = {
@@ -145,14 +145,14 @@ if __name__ == '__main__':
             "reco_obj": {
                 "reco_dau1": {"name": "{trg}_ele", "label": r"HLT reco $e$",},
                 "reco_dau2": {"name": "{trg}_tau", "label": r"HLT reco $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco leading $b-jet$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco sub-leading $b-jet$",},
             },
             "gen_obj": {
-                "dau1": {"name": "ele", "label": r"Gen $e$",},
-                "dau2": {"name": "vistau", "label": r"Gen Vis $\tau_{h}$",},
-                "b1": {"name": "bjet1", "label": r"Gen $b-jet_1$",},
-                "b2": {"name": "bjet2", "label": r"Gen $b-jet_2$",},
+                "dau1": {"name": "ele", "label": r"Generated $e$",},
+                "dau2": {"name": "vistau", "label": r"Generated visible $\tau_{h}$",},
+                "b1": {"name": "bjet1", "label": r"Generated leading $b-jet$",},
+                "b2": {"name": "bjet2", "label": r"Generated sub-leading $b-jet$",},
            },
             "sel": {
                 "All" : "true",
@@ -183,14 +183,14 @@ if __name__ == '__main__':
             "reco_obj": {
                 "reco_dau1": {"name": "{trg}_muon", "label": r"HLT reco $\mu$",},
                 "reco_dau2": {"name": "{trg}_tau", "label": r"HLT reco $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco leading $b-jet$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco sub-leading $b-jet$",},
             },
             "gen_obj": {
-                "dau1": {"name": "muon", "label": r"Gen $\mu$",},
-                "dau2": {"name": "vistau", "label": r"Gen Vis $\tau_{h}$",},
-                "b1": {"name": "bjet1", "label": r"Gen $b-jet_1$",},
-                "b2": {"name": "bjet2", "label": r"Gen $b-jet_2$",},
+                "dau1": {"name": "muon", "label": r"Generated $\mu$",},
+                "dau2": {"name": "vistau", "label": r"Generated visible $\tau_{h}$",},
+                "b1": {"name": "bjet1", "label": r"Generated leading $b-jet$",},
+                "b2": {"name": "bjet2", "label": r"Generated sub-leading $b-jet$",},
             },
             "sel": {
                 "All" : "true",
@@ -221,14 +221,14 @@ if __name__ == '__main__':
             "reco_obj": {
                 "reco_dau1": {"name": "{trg}_tau1", "label": r"HLT reco leading $\tau$",},
                 "reco_dau2": {"name": "{trg}_tau2", "label": r"HLT reco sub-leading $\tau$",},
-                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco $b-jet_1$",},
-                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco $b-jet_2$",},
+                "reco_b1": {"name": "{trg}_bjet1", "label": r"HLT reco leading $b-jet$",},
+                "reco_b2": {"name": "{trg}_bjet2", "label": r"HLT reco sub-leading $b-jet$",},
             },
             "gen_obj": {
-                "dau1": {"name": "vistau1", "label": r"Gen Vis $\tau_{h,1}$",},
-                "dau2": {"name": "vistau2", "label": r"Gen Vis $\tau_{h,2}$",},
-                "b1": {"name": "bjet1", "label": r"Gen $b-jet_1$",},
-                "b2": {"name": "bjet2", "label": r"Gen $b-jet_2$",},
+                "dau1": {"name": "vistau1", "label": r"Generated leading visible $\tau_{h}$",},
+                "dau2": {"name": "vistau2", "label": r"Generated sub-leading visible $\tau_{h}$",},
+                "b1": {"name": "bjet1", "label": r"Generated leading $b-jet$",},
+                "b2": {"name": "bjet2", "label": r"Generated sub-leading $b-jet$",},
             },
             "sel": {
                 "All" : "true",
@@ -261,22 +261,22 @@ if __name__ == '__main__':
 
     selection_dict = {
         'All': {'label': "All events",      'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 1,    },
-        'PassNGT': {'label': "NGT acceptance",  'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 20,    },
-        'Reco_dau1': {'label': "HLT reco {dau1}",  'color': "#ffa90e", 'hist': "fill", 'alpha': 0.5,   'zorder': 3,    },
-        'Reco_dau2': {'label': "HLT reco {dau2}",  'color': "#99670a", 'hist': "fill", 'alpha': 0.5,   'zorder': 4,    },
-        'Reco_daus': {'label': r"HLT reco $\tau$'s",  'color': "#e76300", 'hist': "fill", 'alpha': 0.5,   'zorder': 5,    },
-        'Reco_b1': {'label': r"HLT reco leading $b$",  'color': "#33B819", 'hist': "fill", 'alpha': 0.5,   'zorder': 6,    },
-        'Reco_b2': {'label': r"HLT reco sub-leading $b$",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 7,    },
-        'Reco_b': {'label': "HLT reco b-jets",  'color': "#159E3E", 'hist': "fill", 'alpha': 0.5,   'zorder': 8,    },
-        'Reco_all': {'label': "HLT reco all",  'color': "#3f90da", 'hist': "fill", 'alpha': 0.5,   'zorder': 9,    },
-        'Reco_dau1_id': {'label': "HLT reco + {tau_reco} ID {dau1}",  'color': "#7b1500", 'hist': "fill", 'alpha': 0.5,   'zorder': 10,    },
-        'Reco_dau2_id': {'label': "HLT reco + {tau_reco} ID {dau2}",  'color': "#4e0d00", 'hist': "fill", 'alpha': 0.5,   'zorder': 11,    },
-        'Reco_daus_id': {'label': r"HLT reco + {tau_reco} ID $\tau$'s",  'color': "#bd1f01", 'hist': "fill", 'alpha': 0.5,   'zorder': 12,    },
-        'Reco_b1_id': {'label': r"HLT reco + DeepJet ID leading $b$",  'color': "#FF8437", 'hist': "fill", 'alpha': 0.5,   'zorder': 13,    },
-        'Reco_b2_id': {'label': r"HLT reco + DeepJet ID sub-leading $b$",  'color': "#FFCA37", 'hist': "fill", 'alpha': 0.5,   'zorder': 14,    },
-        'Reco_b_id': {'label': "HLT reco + DeepJet ID b-jets",  'color': "#00A783", 'hist': "fill", 'alpha': 0.5,   'zorder': 15,    },
-        'Reco_all_dau_id': {'label': r"HLT reco all + {tau_reco} ID $\tau$'s",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 16,    },
-        'Reco_all_id': {'label': r"HLT reco all + DeepJet ID b-jets + {tau_reco} ID $\tau$'s",  'color': "#2237F3", 'hist': "fill", 'alpha': 0.5,   'zorder': 17,    },
+        'PassNGT': {'label': "NGT scouting stream (any L1 seed)",  'color': "#9c9ca1", 'hist': "step", 'alpha': 1.0,   'zorder': 20,    },
+        'Reco_dau1': {'label': "HLT reconstructed {dau1}",  'color': "#ffa90e", 'hist': "fill", 'alpha': 0.5,   'zorder': 3,    },
+        'Reco_dau2': {'label': "HLT reconstructed {dau2}",  'color': "#99670a", 'hist': "fill", 'alpha': 0.5,   'zorder': 4,    },
+        'Reco_daus': {'label': r"HLT reconstructed $\tau$'s",  'color': "#e76300", 'hist': "fill", 'alpha': 0.5,   'zorder': 5,    },
+        'Reco_b1': {'label': r"HLT reconstructed leading $b$",  'color': "#33B819", 'hist': "fill", 'alpha': 0.5,   'zorder': 6,    },
+        'Reco_b2': {'label': r"HLT reconstructed sub-leading $b$",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 7,    },
+        'Reco_b': {'label': "HLT reconstructed b-jets",  'color': "#159E3E", 'hist': "fill", 'alpha': 0.5,   'zorder': 8,    },
+        'Reco_all': {'label': "HLT reconstructed all",  'color': "#3f90da", 'hist': "fill", 'alpha': 0.5,   'zorder': 9,    },
+        'Reco_dau1_id': {'label': "HLT reconstructed {dau1} + {tau_reco} ID",  'color': "#7b1500", 'hist': "fill", 'alpha': 0.5,   'zorder': 10,    },
+        'Reco_dau2_id': {'label': "HLT reconstructed {dau2} + {tau_reco} ID",  'color': "#4e0d00", 'hist': "fill", 'alpha': 0.5,   'zorder': 11,    },
+        'Reco_daus_id': {'label': r"HLT reconstructed $\tau$'s + {tau_reco} ID",  'color': "#bd1f01", 'hist': "fill", 'alpha': 0.5,   'zorder': 12,    },
+        'Reco_b1_id': {'label': r"HLT reconstructed leading $b$ + DeepJet ID",  'color': "#FF8437", 'hist': "fill", 'alpha': 0.5,   'zorder': 13,    },
+        'Reco_b2_id': {'label': r"HLT reconstructed sub-leading $b$ + DeepJet ID",  'color': "#FFCA37", 'hist': "fill", 'alpha': 0.5,   'zorder': 14,    },
+        'Reco_b_id': {'label': "HLT reconstructed b-jets + DeepJet ID",  'color': "#00A783", 'hist': "fill", 'alpha': 0.5,   'zorder': 15,    },
+        'Reco_all_dau_id': {'label': r"HLT reconstructed all + {tau_reco} ID",  'color': "#0E6734", 'hist': "fill", 'alpha': 0.5,   'zorder': 16,    },
+        'Reco_all_id': {'label': r"HLT reconstructed all + {tau_reco} ID + DeepJet ID",  'color': "#2237F3", 'hist': "fill", 'alpha': 0.5,   'zorder': 17,    },
     }   
 
     if not args.skip_histos:
@@ -404,7 +404,7 @@ if __name__ == '__main__':
                             else:
                                 frac = hist.GetEntries() / den * 100
                                 frac_err = np.sqrt(hist.GetEntries()) / den * 100
-                                frac_label = rf"= $({frac:.1f}\pm{frac_err:.1f})\%$"
+                                frac_label = rf": $({frac:.1f}\pm{frac_err:.1f})\%$"
 
                             if selection_dict[sel_name]['hist'] == 'fill':
                                 hep.histplot(contents, edges, ax=ax1, color=sel_color, histtype=selection_dict[sel_name]['hist'], alpha=selection_dict[sel_name]['alpha'], zorder=selection_dict[sel_name]['zorder'])
@@ -427,12 +427,14 @@ if __name__ == '__main__':
                         ax1.set_xlim(min_val, max_val)
                         ax1.set_ylim(0,1.45*max_count)
                         ax1.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
+                        ax1.tick_params(axis='both', labelsize=18)
 
                         if args.ratio_plot:
                             ax2.set_yticks([0.0, 0.5, 1.0])
-                            ax2.set_ylabel("Ratio")
+                            ax2.set_ylabel("Efficiency")
                             ax2.set_ylim(-0.1, 1.1)
                             ax2.grid(True, alpha=0.75, linestyle="dashdot", linewidth=0.75)
+                            ax2.tick_params(axis='both', labelsize=18)
 
                         # for ax in [ax1, ax2] if args.ratio_plot else [ax1]:
                         #     ax.minorticks_on()
@@ -447,6 +449,7 @@ if __name__ == '__main__':
                         #         tick.tick2line.set_zorder(100)
 
                         # fig.tight_layout()
+                        fig.align_ylabels()
 
                         out_path = f"{plots_dir_ch}/{sel_list}/{obj}_{var}"
                         print(f"[INFO] Saving plot: {out_path}")
