@@ -16,7 +16,7 @@ git clone git@github.com:elenavernazza/TriggerStudies.git
 ```
 
 ### 2. Re-process the Fall26 MC samples to produce the NanoAOD L1+HLT
-Follow the instructions under [LaunchReprocessingFall26](TriggerStudies/LaunchReprocessingFall26/CondorSubmission/README.md)
+Follow the instructions under [LaunchReprocessingFall26](LaunchReprocessingFall26/CondorSubmission/README.md)
 
 ### 3. Run the trigger acceptance comparison
 ```
