@@ -37,11 +37,11 @@ def hist_to_numpy(hist):
     errors = np.array([hist.GetBinError(i) for i in range(1, n + 1)])
     return centers, contents, errors
 
-def merge_hlt(base_dir_hlt, path_df, args):
+def merge_hlt(base_dir_hlt, max_files=None):
 
     files_hlt_all = glob.glob(base_dir_hlt + "/step2_*.root")
-    if args.max_files is not None:
-        files_hlt_all = files_hlt_all[:args.max_files]
+    if max_files is not None:
+        files_hlt_all = files_hlt_all[:max_files]
 
     files_hlt = files_with_events(files_hlt_all)
     chain_hlt = make_chain(files_hlt)
@@ -280,7 +280,7 @@ def FindGenFinalState(df, ch):
 
     return df
     
-def FindRecoMataching(df, ch, coll, tau_reco):
+def FindRecoMatching(df, ch, coll, tau_reco):
 
     if tau_reco == "DeepTau": # from HPS tau
         tau_dR = 0.1

@@ -29,8 +29,8 @@ cmsDriver.py step2 --processName=HLTX -n -1 \
     --datatier NANOAODSIM \
     --eventcontent NANOAODSIM \
     --geometry ExtendedRun4D128 --era Phase2C26I13M9 \
-    --customise SLHCUpgradeSimulations/Configuration/aging.customise_aging_1000,Configuration/DataProcessing/Utils.addMonitoring,L1Trigger/Configuration/customisePhase2TTOn110.customisePhase2TTOn110 \
-    --customise_commands='process.hltTriggerObjP4Table.triggerEvent=cms.InputTag("hltTriggerSummaryAOD","","@currentProcess"); process.l1tSC8PFL1PuppiEmulator.doMass = cms.bool(True); process.l1tSC8PFL1PuppiCorrectedEmulator.doMass = cms.bool(True); process.dstValidationNanoFlavour.remove(process.NanoHGCalTables); process.dstValidationNanoFlavour.remove(process.NanoValTables)' \
+    --customise HLTrigger/Configuration/customizeHLTforCMSSW.customizeHLTforL1P2GTv0p0_2026,SLHCUpgradeSimulations/Configuration/aging.customise_aging_1000,Configuration/DataProcessing/Utils.addMonitoring,L1Trigger/Configuration/customisePhase2TTOn110.customisePhase2TTOn110 \
+    --customise_commands='process.hltTriggerObjP4Table.triggerEvent=cms.InputTag("hltTriggerSummaryAOD","","@currentProcess"); process.l1tSC8PFL1PuppiEmulator.doMass = cms.bool(True); process.l1tSC8PFL1PuppiCorrectedEmulator.doMass = cms.bool(True); process.hltValidationNanoFlavour.remove(process.NanoHGCalTables); process.hltValidationNanoFlavour.remove(process.NanoValTables)' \
     --filein $inputFile --fileout file:step2.root --python_filename rerun_L1_HLT_NANO_cfg.py \
     --no_exec
 
