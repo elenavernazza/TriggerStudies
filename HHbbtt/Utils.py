@@ -51,6 +51,23 @@ def merge_hlt(base_dir_hlt, max_files=None):
 
     return df
 
+def merge_dataset(dataset, max_files=None):
+
+    import subprocess
+    out = subprocess.run(["dasgoclient", f"--query=file dataset={dataset}"],
+        capture_output=True, text=True, check=True).stdout.split()
+    files = ['root://cms-xrd-global.cern.ch/' + f for f in out]
+    if max_files is not None:
+        files = files[:max_files]
+
+    files_hlt = files_with_events(files)
+
+    df = ROOT.RDataFrame("Events", files_hlt)
+
+    print(f"Total entries in chain HLT: {df.Count().GetValue()}")
+
+    return df
+
 # def merge_hlt_ngt(base_dir_hlt, base_dir_ngt, path_df, args):
 
 #     files_hlt_all = sorted(glob.glob(base_dir_hlt + "/step2_*.root"))
@@ -393,3 +410,6 @@ def FindRecoMatching(df, ch, coll, tau_reco):
         )
 
     return df
+
+def truncate(s, n=40):
+    return s if len(s) <= n else s[:n - 1] + "…"
